@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freelaw — Pós-consultoria</title>
+<style>
+  :root {
+    --purple: #330066;
+    --lilac: #A994E6;
+    --lilac-soft: #EDE7F8;
+    --off-white: #F6F5F3;
+    --graphite: #2C2C34;
+    --gold: #CC9900;
+    --gray: #CCCCCC;
+    --success: #4A5A1E;
+    --card-border: #F0EBF5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background: #1a0033;
+    color: var(--graphite);
+    line-height: 1.5;
+  }
+  .deck {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px 16px;
+  }
+  .slide {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 32px;
+    padding: 56px 72px;
+    position: relative;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .slide.bg-purple { background: var(--purple); color: var(--off-white); }
+  .slide.bg-off { background: var(--off-white); color: var(--graphite); }
+
+  /* Tipografia — serifa para títulos (substituto de Fraunces), sans pro corpo */
+  h1, h2, h3, .serif { font-family: "Times New Roman", Georgia, serif; }
+  .italic { font-style: italic; }
+
+  .logo {
+    font-weight: 800;
+    font-size: 28px;
+    color: var(--off-white);
+    letter-spacing: -0.02em;
+  }
+  .logo .dot { color: var(--gold); }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  .eyebrow.lilac { color: var(--lilac); }
+  .eyebrow.purple { color: var(--purple); }
+
+  h1.headline {
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 1.05;
+    color: var(--off-white);
+  }
+  h1.headline .accent { color: var(--gold); display: block; }
+
+  .divider-gold {
+    width: 80px; height: 2px; background: var(--gold); margin: 16px 0 20px;
+  }
+  .sub {
+    font-style: italic;
+    font-size: 18px;
+    color: var(--lilac);
+    max-width: 760px;
+    line-height: 1.4;
+  }
+
+  .meta {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .meta .label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.32em;
+    color: var(--lilac);
+    text-transform: uppercase;
+  }
+  .meta .value {
+    font-family: "Times New Roman", Georgia, serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--off-white);
+    margin-top: 6px;
+  }
+
+  /* Slide header pra slides off-white */
+  .slide-header h2 {
+    font-weight: 700;
+    font-size: 38px;
+    color: var(--purple);
+    line-height: 1.1;
+  }
+  .slide-header .lede {
+    font-style: italic;
+    font-size: 19px;
+    color: var(--gold);
+    margin-top: 8px;
+  }
+  .slide-header .desc {
+    font-size: 13px;
+    color: var(--graphite);
+    opacity: 0.78;
+    margin-top: 14px;
+    max-width: 1000px;
+    line-height: 1.5;
+  }
+
+  /* Tour grid */
+  .tour-grid {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .tour-card {
+    background: #fff;
+    border: 1px solid var(--card-border);
+    padding: 22px 24px;
+    border-radius: 2px;
+  }
+  .tour-card .num {
+    font-family: "Times New Roman", Georgia, serif;
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--gold);
+    display: inline-block;
+    margin-right: 16px;
+    vertical-align: middle;
+  }
+  .tour-card h3 {
+    display: inline-block;
+    font-size: 17px;
+    color: var(--purple);
+    font-weight: 700;
+    vertical-align: middle;
+  }
+  .tour-card p {
+    font-size: 11.5px;
+    color: var(--graphite);
+    margin-top: 14px;
+    line-height: 1.55;
+  }
+
+  /* Compromisso — 4 mini cards */
+  .compromisso-grid {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding-bottom: 8px;
+  }
+  .compr-card {
+    background: var(--lilac-soft);
+    padding: 22px 18px 24px;
+    border-radius: 2px;
+  }
+  .compr-card .num {
+    font-family: "Times New Roman", Georgia, serif;
+    font-weight: 700;
+    font-size: 44px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+  .compr-card h3 {
+    font-size: 15px;
+    color: var(--purple);
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+  .compr-card p {
+    font-size: 11px;
+    color: var(--graphite);
+    line-height: 1.45;
+  }
+
+  /* Alinhamentos — duas colunas */
+  .two-col {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .col {
+    padding: 28px 24px;
+    border-radius: 2px;
+    min-height: 380px;
+  }
+  .col.entrega {
+    background: transparent;
+    border: 2px solid var(--success);
+  }
+  .col.entrega .col-eyebrow {
+    color: var(--success);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .col.entrega li {
+    list-style: none;
+    margin-bottom: 22px;
+  }
+  .col.entrega li strong {
+    font-family: "Times New Roman", Georgia, serif;
+    color: var(--purple);
+    font-size: 13.5px;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .col.entrega li strong::before { content: "✓ "; color: var(--success); }
+  .col.entrega li span {
+    font-size: 11.5px;
+    color: var(--graphite);
+    line-height: 1.55;
+    padding-left: 18px;
+    display: block;
+  }
+  .col.compromete {
+    background: var(--graphite);
+    color: var(--off-white);
+  }
+  .col.compromete .col-eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .col.compromete li {
+    list-style: none;
+    margin-bottom: 22px;
+  }
+  .col.compromete li strong {
+    font-family: "Times New Roman", Georgia, serif;
+    color: var(--off-white);
+    font-size: 13px;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .col.compromete li strong::before { content: "→ "; color: var(--gold); }
+  .col.compromete li span {
+    font-size: 11px;
+    color: var(--gray);
+    line-height: 1.55;
+    padding-left: 18px;
+    display: block;
+  }
+
+  /* Quote block */
+  .quote-box {
+    background: var(--purple);
+    padding: 36px 60px 28px;
+    border-radius: 2px;
+    margin-top: 28px;
+    position: relative;
+    color: var(--off-white);
+  }
+  .quote-box .mark {
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 100px;
+    color: var(--gold);
+    line-height: 0.7;
+    position: absolute;
+    top: 24px;
+    left: 24px;
+  }
+  .quote-box .quote {
+    font-family: "Times New Roman", Georgia, serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--off-white);
+    padding-left: 70px;
+  }
+  .quote-box .sign {
+    font-size: 11px;
+    color: var(--lilac);
+    margin-top: 24px;
+    padding-left: 70px;
+    letter-spacing: 0.04em;
+  }
+
+  .sub-h3 {
+    font-family: "Times New Roman", Georgia, serif;
+    font-weight: 700;
+    color: var(--purple);
+    font-size: 16px;
+    margin: 28px 0 12px;
+  }
+  .lilac-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+  .lilac-card {
+    background: var(--lilac-soft);
+    padding: 18px 20px;
+    border-radius: 2px;
+  }
+  .lilac-card h4 {
+    font-family: "Times New Roman", Georgia, serif;
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--purple);
+    margin-bottom: 8px;
+  }
+  .lilac-card p {
+    font-size: 11.5px;
+    color: var(--graphite);
+    line-height: 1.55;
+  }
+
+  /* Mensagem-chave (slide volume) */
+  .key-msg {
+    background: var(--purple);
+    color: var(--off-white);
+    padding: 24px 32px 28px;
+    border-radius: 2px;
+    margin-top: 28px;
+  }
+  .key-msg .tag {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .key-msg .main {
+    font-family: "Times New Roman", Georgia, serif;
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--off-white);
+    line-height: 1.3;
+  }
+  .key-msg .accent {
+    font-family: "Times New Roman", Georgia, serif;
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--gold);
+    display: block;
+    margin-top: 6px;
+  }
+
+  .white-cards {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .white-card {
+    background: #fff;
+    border: 1px solid var(--card-border);
+    padding: 22px 24px;
+    border-radius: 2px;
+  }
+  .white-card h4 {
+    font-family: "Times New Roman", Georgia, serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--purple);
+    margin-bottom: 10px;
+  }
+  .white-card p {
+    font-size: 12px;
+    color: var(--graphite);
+    line-height: 1.6;
+  }
+
+  /* Timeline */
+  .timeline {
+    margin: 36px 0 20px;
+    position: relative;
+    padding: 30px 30px;
+  }
+  .timeline .line {
+    height: 3px; background: var(--lilac); margin: 0 18px;
+  }
+  .timeline-points {
+    display: flex; justify-content: space-between;
+    position: absolute; top: 18px; left: 0; right: 0;
+    padding: 0 40px;
+  }
+  .tp {
+    text-align: center; flex: 0 0 auto;
+  }
+  .tp .label {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.32em;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .tp .dot {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    margin: 0 auto;
+  }
+  .tp .dot.purple { background: var(--purple); }
+  .tp .dot.gold { background: var(--gold); }
+  .tp .who {
+    font-family: "Times New Roman", Georgia, serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--purple);
+    margin-top: 12px;
+  }
+
+  /* Encerramento */
+  .closing-list { margin-top: 28px; }
+  .closing-list li {
+    list-style: none;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .closing-list .check {
+    font-family: "Times New Roman", Georgia, serif;
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 22px;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .closing-list .text {
+    font-family: "Times New Roman", Georgia, serif;
+    font-weight: 700;
+    font-size: 19px;
+    color: var(--off-white);
+    line-height: 1.25;
+  }
+  .closing-list .text .sub {
+    display: block;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 12.5px;
+    color: var(--lilac);
+    margin-top: 4px;
+  }
+  .cta-band {
+    margin-top: auto;
+    background: var(--gold);
+    color: var(--graphite);
+    padding: 18px 24px;
+    font-family: "Times New Roman", Georgia, serif;
+    font-style: italic;
+    font-size: 15px;
+    border-radius: 2px;
+  }
+
+  /* Footer comum nos slides off-white */
+  .slide-footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    color: var(--graphite);
+    opacity: 0.5;
+    padding-top: 24px;
+  }
+  .slide.bg-purple .slide-footer { color: var(--off-white); opacity: 0.5; }
+
+  /* Mobile: reduce padding mas mantém aspect ratio */
+  @media (max-width: 768px) {
+    .slide { padding: 28px 24px; }
+    h1.headline { font-size: 32px; }
+    .slide-header h2 { font-size: 22px; }
+    .quote-box .quote { font-size: 14px; padding-left: 40px; }
+    .key-msg .main, .key-msg .accent { font-size: 16px; }
+    .tour-grid, .two-col, .lilac-cards, .white-cards {
+      grid-template-columns: 1fr;
+    }
+    .compromisso-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- SLIDE 1 — Capa -->
+  <section class="slide bg-purple">
+    <div class="logo">freelaw<span class="dot">.</span></div>
+    <div style="margin-top: 60px;">
+      <div class="eyebrow lilac">Pós-consultoria · Próximos passos</div>
+      <h1 class="headline">
+        Você fechou com a gente.<br>
+        Agora vamos virar
+        <span class="accent">case de sucesso juntos.</span>
+      </h1>
+      <div class="divider-gold"></div>
+      <p class="sub">
+        Este é o mini onboarding da Freelaw — o que vem agora e o que esperamos
+        de você pra entregarmos o máximo no menor tempo.
+      </p>
+    </div>
+    <div class="meta">
+      <div>
+        <div class="label">Para</div>
+        <div class="value">Seu escritório</div>
+      </div>
+      <div>
+        <div class="label">Quando</div>
+        <div class="value">Logo após o fechamento</div>
+      </div>
+      <div>
+        <div class="label">Por</div>
+        <div class="value">Time Freelaw</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 — Tour -->
+  <section class="slide bg-off">
+    <div class="slide-header">
+      <div class="eyebrow">Capítulo 01 · Tour da plataforma</div>
+      <h2>Você vai receber um tour da plataforma em vídeo.</h2>
+      <p class="desc">
+        Mandamos por WhatsApp ou e-mail — assista no seu tempo. Pra esse material
+        fazer sentido sozinho, abaixo está o resumo do que o tour cobre.
+      </p>
+    </div>
+    <div class="tour-grid">
+      <div class="tour-card">
+        <span class="num">01</span><h3>Fluxo de delegação</h3>
+        <p>Como você abre uma demanda: tipo de peça, prazo, anexos, instruções. O passo a passo do que sai do escritório e entra na fila de produção.</p>
+      </div>
+      <div class="tour-card">
+        <span class="num">02</span><h3>Configurações</h3>
+        <p>Onde fica o perfil do escritório, modelos de peça, preferências de estilo, logins do time e regras de aprovação. É aqui que a plataforma aprende como você trabalha.</p>
+      </div>
+      <div class="tour-card">
+        <span class="num">03</span><h3>Painel de acompanhamento</h3>
+        <p>A visão geral das delegações: o que está em andamento, com quem, em que etapa e quando volta. Sem precisar perguntar.</p>
+      </div>
+      <div class="tour-card">
+        <span class="num">04</span><h3>Kanban</h3>
+        <p>A visão por etapa do fluxo. Arraste pra mover, clique pra ver o detalhe. O mesmo material em outra ótica — escolha a que cabe melhor no seu dia.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Freelaw × Cliente</span><span>02 / 08</span></div>
+  </section>
+
+  <!-- SLIDE 3 — Compromisso mútuo -->
+  <section class="slide bg-off">
+    <div class="slide-header">
+      <div class="eyebrow">Capítulo 02 · Compromisso mútuo</div>
+      <h2>Os 4 alinhamentos.</h2>
+      <div class="lede">O que a Freelaw entrega + o que esperamos de você.</div>
+      <p class="desc">
+        Não é checklist burocrático. São os quatro pontos que separam um cliente
+        que vira case de sucesso de um que fica no meio do caminho. Cada um vem
+        explicado nas próximas páginas.
+      </p>
+    </div>
+    <div class="compromisso-grid">
+      <div class="compr-card">
+        <div class="num">01</div>
+        <h3>Perfil do Escritório</h3>
+        <p>Modelos de peça pra entendermos como vocês dizem o direito.</p>
+      </div>
+      <div class="compr-card">
+        <div class="num">02</div>
+        <h3>Avaliação das peças</h3>
+        <p>É como calibramos qualidade. Feedback transparente desde a 1ª peça.</p>
+      </div>
+      <div class="compr-card">
+        <div class="num">03</div>
+        <h3>Volume no início</h3>
+        <p>Use o máximo da simultaneidade — calibra mais rápido.</p>
+      </div>
+      <div class="compr-card">
+        <div class="num">04</div>
+        <h3>Cadência contínua</h3>
+        <p>Consultor por 3 meses, depois gerente de contas.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Freelaw × Cliente</span><span>03 / 08</span></div>
+  </section>
+
+  <!-- SLIDE 4 — Perfil -->
+  <section class="slide bg-off">
+    <div class="slide-header">
+      <div class="eyebrow">Alinhamento 01</div>
+      <h2>Perfil do Escritório.</h2>
+      <div class="lede">Pra entregarmos no estilo da casa, precisamos conhecer a casa.</div>
+    </div>
+    <div class="two-col">
+      <div class="col entrega">
+        <div class="col-eyebrow">A Freelaw entrega</div>
+        <ul>
+          <li>
+            <strong>Leitura do estilo da casa</strong>
+            <span>Lemos os modelos enviados pra entender como o escritório diz o direito: voz ativa ou passiva, peças mais enxutas ou robustas, estrutura preferida.</span>
+          </li>
+          <li>
+            <strong>Configuração no sistema</strong>
+            <span>Aplicamos esse perfil em todas as delegações futuras. Quanto melhor o perfil, mais perto a entrega chega do que vocês fariam internamente.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="col compromete">
+        <div class="col-eyebrow">O escritório se compromete</div>
+        <ul>
+          <li>
+            <strong>Enviar no mínimo 5 modelos de peças</strong>
+            <span>Com papel timbrado e formatação. Quanto mais variedade (iniciais, contestações, recursos), melhor a calibração.</span>
+          </li>
+          <li>
+            <strong>Preencher o perfil antes da 1ª delegação</strong>
+            <span>É combinado de partida: a primeira delegação acontece depois do perfil pronto. Sem isso, entregamos no escuro.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Freelaw × Cliente</span><span>04 / 08</span></div>
+  </section>
+
+  <!-- SLIDE 5 — Avaliação -->
+  <section class="slide bg-off">
+    <div class="slide-header">
+      <div class="eyebrow">Alinhamento 02</div>
+      <h2>Avaliação = calibração da qualidade.</h2>
+      <div class="lede">Sua nota é como a plataforma aprende o que ainda dá pra melhorar.</div>
+    </div>
+    <div class="quote-box">
+      <div class="mark">&#8220;</div>
+      <p class="quote">
+        Se você dá 5 estrelas pra uma peça que não te agradou 100%, entendemos
+        que está tudo certo — e perdemos o ponto de melhoria. Por isso, nesse
+        início, ser transparente vale mais que ser gentil.
+      </p>
+      <p class="sign">— Time Freelaw</p>
+    </div>
+    <div class="sub-h3">Como aproveitar essa fase ao máximo</div>
+    <div class="lilac-cards">
+      <div class="lilac-card">
+        <h4>Feedback completo &gt; nota inflada</h4>
+        <p>Comente os pontos específicos: estrutura, argumentação, voz, fechamento. Cada detalhe vira ajuste no perfil.</p>
+      </div>
+      <div class="lilac-card">
+        <h4>Não 'segure' a nota baixa</h4>
+        <p>Se a peça ficou em 3 estrelas, deixe 3. A nota baixa não é cobrança — é o sinal que precisamos pra calibrar mais rápido.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Freelaw × Cliente</span><span>05 / 08</span></div>
+  </section>
+
+  <!-- SLIDE 6 — Volume -->
+  <section class="slide bg-off">
+    <div class="slide-header">
+      <div class="eyebrow">Alinhamento 03</div>
+      <h2>Volume no início.</h2>
+      <div class="lede">Mais peças no começo = calibração mais rápida.</div>
+    </div>
+    <div class="key-msg">
+      <div class="tag">Mensagem-chave</div>
+      <div class="main">Já no primeiro envio, tente usar o máximo da simultaneidade do seu plano —</div>
+      <div class="accent">quanto mais você envia, menor é o custo por peça.</div>
+    </div>
+    <div class="white-cards">
+      <div class="white-card">
+        <h4>Por que isso importa</h4>
+        <p>A plataforma aprende observando. Quanto mais peças entram, mais sinais a equipe e o sistema recebem sobre o que funciona e o que precisa ajustar. Em volume baixo, cada erro custa uma semana de aprendizado; em volume alto, custa horas.</p>
+      </div>
+      <div class="white-card">
+        <h4>Custo por peça cai com volume</h4>
+        <p>A economia da plataforma é desenhada pra recompensar quem usa de verdade. Simultaneidade é o motor: peças paralelas têm custo marginal menor. Subutilizar o plano significa pagar mais caro por peça do que você precisaria.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Freelaw × Cliente</span><span>06 / 08</span></div>
+  </section>
+
+  <!-- SLIDE 7 — Cadência -->
+  <section class="slide bg-off">
+    <div class="slide-header">
+      <div class="eyebrow">Alinhamento 04</div>
+      <h2>Alinhamento contínuo.</h2>
+      <div class="lede">Cadência de check-ins ao longo da parceria.</div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-points">
+        <div class="tp">
+          <div class="label">Mês 0 → 3</div>
+          <div class="dot purple"></div>
+          <div class="who">Consultor que fechou a venda</div>
+        </div>
+        <div class="tp">
+          <div class="label">Mês 3 em diante</div>
+          <div class="dot gold"></div>
+          <div class="who">Gerente de contas dedicada</div>
+        </div>
+      </div>
+      <div class="line" style="margin-top: 50px;"></div>
+    </div>
+    <div class="white-cards">
+      <div class="white-card">
+        <h4>Os primeiros 3 meses</h4>
+        <p>Quem te acompanha é o mesmo consultor que conduziu a venda. Faz sentido: ele já conhece a operação, o que foi prometido e o que importa pro escritório. Esse é o período de calibração mais intensa — check-ins regulares pra ajustar perfil, volume e expectativa.</p>
+      </div>
+      <div class="white-card">
+        <h4>Depois dos 3 meses</h4>
+        <p>Você passa a ser acompanhada por uma gerente de contas dedicada ao relacionamento contínuo. A operação já está rodando no piloto automático saudável; o foco vira evolução: expansão de uso, novos tipos de peça, ajustes de plano conforme o escritório cresce.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Freelaw × Cliente</span><span>07 / 08</span></div>
+  </section>
+
+  <!-- SLIDE 8 — Encerramento -->
+  <section class="slide bg-purple">
+    <div class="logo">freelaw<span class="dot">.</span></div>
+    <div style="margin-top: 50px;">
+      <div class="eyebrow">Pra fechar · Resumo em uma tela</div>
+      <h1 class="headline" style="font-size: 44px;">O que faz a diferença.</h1>
+      <p class="sub" style="margin-top: 12px;">
+        Clientes que viram case de sucesso fazem essas 4 coisas desde o dia 1.
+      </p>
+    </div>
+    <ul class="closing-list">
+      <li>
+        <span class="check">✓</span>
+        <span class="text">
+          Preenchem o perfil completo antes da 1ª delegação.
+          <span class="sub">5+ modelos com timbre e formatação.</span>
+        </span>
+      </li>
+      <li>
+        <span class="check">✓</span>
+        <span class="text">
+          Avaliam com transparência desde a 1ª peça.
+          <span class="sub">Nota baixa quando merece, feedback completo sempre.</span>
+        </span>
+      </li>
+      <li>
+        <span class="check">✓</span>
+        <span class="text">
+          Usam o máximo da simultaneidade no início.
+          <span class="sub">Mais volume = calibração mais rápida + custo por peça menor.</span>
+        </span>
+      </li>
+      <li>
+        <span class="check">✓</span>
+        <span class="text">
+          Tratam o check-in como rotina, não como cobrança.
+          <span class="sub">Consultor nos 3 primeiros meses, gerente de contas depois.</span>
+        </span>
+      </li>
+    </ul>
+    <div class="cta-band">
+      Bem-vinda à Freelaw. Vamos virar case de sucesso juntos.
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
